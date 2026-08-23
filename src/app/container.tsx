@@ -39,6 +39,16 @@ const ContainerDemoPage = () => {
               <p className="text-base text-muted-foreground font-medium">
                 Full-Stack Software Engineer
               </p>
+              {/* protfolio link add https://atiqur.vercel.app/ */}
+              <p className="text-sm">
+                <a
+                  href="https://atiqur.vercel.app/"
+                  target="_blank"
+                  className="hover:underline"
+                >
+                  atiqur.vercel.app
+                </a>
+              </p>
             </div>
             <div className="text-right text-xs space-y-1">
               <p className="font-medium">Mirpur-6, Dhaka-1216, Bangladesh</p>
@@ -157,14 +167,15 @@ const ContainerDemoPage = () => {
                     Arbree Solutions
                   </p>
                 </div>
-                <span className="text-xs text-muted-foreground bg-gray-200 px-2 py-0.5 rounded">
+                {/* <span className="text-xs text-muted-foreground bg-gray-200 px-2 py-0.5 rounded">
                   05/2023 – Present
-                </span>
+                </span> */}
               </div>
               <p className="text-xs text-muted-foreground">
                 Mirpur DOHS, Dhaka
                 {/* Building scalable full-stack web applications using modern technologies. */}
               </p>
+              <p className="text-xs text-muted-foreground">05/2023 – Present</p>
             </div>
 
             <div>
@@ -266,46 +277,45 @@ const ContainerDemoPage = () => {
                 programs online alongside short skill-based courses.
               </p>
               {/* <div> */}
-              <ol className="mt-2 ml-10 space-y-2 text-xs">
+              <ol className="mt-2 ml-10 space-y-1.5 text-xs">
                 <li className="flex gap-5">
                   <span>❖</span>
                   <p>
                     <span className="font-bold">
                       Architecture & Leadership:{" "}
                     </span>
-                    Led the frontend team in building a full-scale online
-                    university platform (offering degree programs like CSE, BBA,
-                    EEE, and short skill courses) using Next.js 15, TypeScript,
-                    and shadcn/ui.
+                    Led the frontend development of a full-scale online
+                    university platform supporting degree programs (CSE, BBA,
+                    EEE) and skill-based courses using Next.js 14, TypeScript,
+                    Tailwind CSS, shadcn/ui, and Ant Design.
                   </p>
                 </li>
                 <li className="flex gap-5">
                   <span>❖</span>
                   <p>
                     <span className="font-bold">State & Data Management: </span>
-                    Implemented TanStack Query for efficient server-state
-                    caching and Zustand for global UI state, reducing redundant
-                    network requests across student and instructor dashboards.
+                    Implemented TanStack Query and Zustand for server-state
+                    caching and global state management, optimizing data
+                    fetching and reducing redundant API requests across student
+                    and instructor dashboards.
                   </p>
                 </li>
                 <li className="flex gap-5">
                   <span>❖</span>
                   <p>
-                    <span className="font-bold">
-                      Type Safety & Backend Integration:{" "}
-                    </span>
-                    Enforced strict Zod schema validation for 12+ complex
-                    multi-step enrollment forms, eliminating 90% of validation
-                    errors and reducing form-related support tickets by 70%.
+                    <span className="font-bold">Reusable UI System: </span>
+                    Developed reusable and scalable UI components using
+                    shadcn/ui, Radix UI, Tailwind CSS, and Ant Design to
+                    maintain consistency across the platform.
                   </p>
                 </li>
                 <li className="flex gap-5">
                   <span>❖</span>
                   <p>
                     <span className="font-bold">Team Leadership: </span>
-                    Managed frontend developers, conducted code reviews, and
-                    created a reusable UI design system that improved sprint
-                    velocity and code consistency
+                    Managed frontend developers, conducted code reviews,
+                    established development standards, and collaborated with
+                    backend and other teams to deliver features efficiently.
                   </p>
                 </li>
               </ol>
@@ -343,9 +353,9 @@ const ContainerDemoPage = () => {
                     <span className="font-bold">
                       Backend Leadership & Architecture:{" "}
                     </span>
-                    Architected backend infrastructure using Express.js, Prisma,
-                    and PostgreSQL, supporting 2K+ active members across 5
-                    church branches with 99.9% uptime.
+                    Led backend architecture using Express.js, Prisma ORM, and
+                    PostgreSQL to build a secure enterprise web platform and
+                    admin portal for church operations.
                   </p>
                 </li>
                 <li className="flex gap-5">
@@ -354,9 +364,10 @@ const ContainerDemoPage = () => {
                     <span className="font-bold">
                       Messaging & File Sharing:{" "}
                     </span>
-                    Built real-time messaging system enabling admins to manage
-                    50+ user groups, share 1K+ documents, and schedule Zoom
-                    meetings
+                    Built interactive dashboard services enabling admins to
+                    create custom user groups, share documents, add group
+                    members, and schedule integrated Zoom meetings directly
+                    within the platform
                   </p>
                 </li>
                 <li className="flex gap-5">
@@ -365,9 +376,10 @@ const ContainerDemoPage = () => {
                     <span className="font-bold">
                       Inventory & Resource Management:{" "}
                     </span>
-                    Engineered multi-stage inventory tracking pipeline across 5
-                    branches, processing 200+ monthly requests with real-time
-                    status updates, reducing fulfillment time by 40%.
+                    Engineered a multi-stage request and tracking pipeline to
+                    monitor inventory needs across multiple church branches,
+                    handling real-time status updates (Pending, Approved,
+                    Received).
                   </p>
                 </li>
                 <li className="flex gap-5">
@@ -376,9 +388,9 @@ const ContainerDemoPage = () => {
                     <span className="font-bold">
                       Full-Stack UI & Integration:{" "}
                     </span>
-                    Delivered responsive frontend with Next.js and TanStack
-                    Query, achieving 95+ Lighthouse score and seamless real-time
-                    synchronization with backend APIs across 20+ pages.
+                    Supported frontend development with Next.js, TanStack Query,
+                    and Redux, delivering a responsive client interface
+                    seamlessly synchronized with backend APIs
                   </p>
                 </li>
               </ol>
@@ -418,8 +430,9 @@ const ContainerDemoPage = () => {
                     <span className="font-bold">
                       Prescription & Checkout System:{" "}
                     </span>
-                    Developed prescription upload and medicine search workflows,
-                    processing 100+ orders monthly with 98% order accuracy rate.
+                    Developed seamless ordering workflows allowing customers to
+                    search for medicines or upload doctor prescriptions directly
+                    for direct order fulfillment.
                   </p>
                 </li>
                 <li className="flex gap-5">
@@ -428,9 +441,9 @@ const ContainerDemoPage = () => {
                     <span className="font-bold">
                       Authentication & Payments:{" "}
                     </span>
-                    Integrated Firebase Auth with 3 login methods and SSLCommerz
-                    gateway, processing $10K+ in BDT transactions with zero
-                    security incidents.
+                    Integrated Firebase Authentication for secure multi-method
+                    user login and SSLCommerz payment gateway for processing
+                    localized online transactions
                   </p>
                 </li>
                 <li className="flex gap-5">
@@ -439,9 +452,9 @@ const ContainerDemoPage = () => {
                     <span className="font-bold">
                       State Management & Data Fetching:{" "}
                     </span>
-                    Optimized product filtering and cart updates using Zustand
-                    and TanStack Query, reducing API calls by 50% and improving
-                    UI response time by 2x.
+                    Optimized product filtering, cart updates, and UI
+                    performance using Zustand for local cart state and TanStack
+                    Query for efficient backend data fetching
                   </p>
                 </li>
               </ol>
@@ -473,18 +486,18 @@ const ContainerDemoPage = () => {
                     <span className="font-bold">
                       Backend API Architecture:{" "}
                     </span>
-                    Designed RESTful APIs using Express.js, TypeScript, and
-                    Prisma ORM, managing 1K+ books with 15+ endpoints for
-                    viewing, purchasing, and admin inventory management.
+                    Designed and built RESTful backend APIs using Express.js,
+                    TypeScript, and Prisma ORM for digital book viewing,
+                    purchasing, and admin inventory management.
                   </p>
                 </li>
                 <li className="flex gap-5">
                   <span>❖</span>
                   <p>
                     <span className="font-bold">File & Image Processing: </span>
-                    Integrated Multer, Sharp, and pdf-lib to handle 500+ book
-                    cover optimizations, reducing image sizes by 60% and
-                    enabling secure PDF generation.
+                    Integrated Multer, Sharp, pdf-lib, and compress-pdf to
+                    handle cover image optimizations, secure PDF document
+                    generation, and compressed ebook file uploads.
                   </p>
                 </li>
                 <li className="flex gap-5">
@@ -493,9 +506,9 @@ const ContainerDemoPage = () => {
                     <span className="font-bold">
                       Security & Authentication:{" "}
                     </span>
-                    Implemented JWT authentication with Bcrypt hashing, securing
-                    500+ user accounts and protecting admin endpoints with zero
-                    security breaches.
+                    Implemented secure user authentication and authorization
+                    using JWT and Bcrypt password hashing to safeguard user
+                    accounts and admin endpoints.
                   </p>
                 </li>
               </ol>
@@ -596,7 +609,7 @@ const ContainerDemoPage = () => {
         </section>
 
         {/* Languages */}
-        <section className="mb-3">
+        {/* <section className="mb-3">
           <h2 className="text-lg font-bold text-primary mb-2">Languages</h2>
 
           <div className="flex gap-5 text-xs space-y-1">
@@ -609,7 +622,7 @@ const ContainerDemoPage = () => {
               <span className="text-muted-foreground">Professional</span>
             </p>
           </div>
-        </section>
+        </section> */}
       </div>
       <style jsx global>{`
         @media print {
