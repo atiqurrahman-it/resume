@@ -91,10 +91,12 @@ const ContainerDemoPage = () => {
             and shipping production-ready web applications using JavaScript,
             TypeScript, React.js, Next.js, Node.js, and Express.js, with
             PostgreSQL, MySQL, and MongoDB. Experienced in developing scalable
-            frontend interfaces, REST APIs, backend services, database-driven
-            applications, and SaaS, e-commerce, and internal business platforms.
-            Skilled in owning features end to end, from database schema and API
-            design to frontend development, testing, deployment, and
+            frontend interfaces, REST APIs, WebSocket-based real-time systems,
+            backend services, database-driven applications, and SaaS,
+            e-commerce, and internal business platforms. Skilled in agentic
+            development workflows with AI-assisted tools (Pi.dev, Claude,
+            OpenCode) and owning features end to end, from database schema and
+            API design to frontend development, testing, deployment, and
             maintenance. Strong ability to translate business requirements into
             clean, maintainable, secure, and high-performance solutions while
             collaborating with clients and cross-functional teams.
@@ -131,7 +133,7 @@ const ContainerDemoPage = () => {
             <div>
               <span className="font-bold text-foreground">Backend:</span>
               <p className="text-muted-foreground">
-                Node.js, Express.js, NestJS, REST APIs
+                Node.js, Express.js, NestJS, REST APIs, WebSockets
               </p>
             </div>
             <div>
@@ -144,7 +146,8 @@ const ContainerDemoPage = () => {
               <span className="font-bold text-foreground">Cloud & Tools:</span>
               <p className="text-muted-foreground">
                 Docker, Amazon AWS (EC2,S3), GitHub Actions, CI/CD, Firebase,
-                Hostinger, Stripe, SSLCommerz, Jest, AI-Assisted Development
+                Hostinger, Stripe, SSLCommerz, Jest, Agentic Development
+                (Pi.dev, Claude, OpenCode)
               </p>
             </div>
           </div>
@@ -515,28 +518,21 @@ const ContainerDemoPage = () => {
             </div>
 
             {/* Project 5: Sportigy */}
-            <div className=" border-accent pl-3">
+            {/* <div className=" border-accent pl-3">
               <div className="flex justify-between items-start">
                 <div>
                   <h3 className="font-bold text-sm text-foreground">
                     Sportigy | Frontend Developer
                   </h3>
-                  {/* <p className="text-xs text-muted-foreground">
-                    Cricket Enthusiast Platform
-                  </p> */}
+                
                 </div>
-                {/* <a 
-                  href="#" 
-                  className="text-accent font-medium text-xs hover:underline"
-                >
-                  Live →
-                </a> */}
+              
               </div>
               <p className="text-xs text-muted-foreground">
                 Frontend and admin panel development for a multi-sport platform,
                 managing events, scores, and user interactions.
               </p>
-            </div>
+            </div> */}
           </div>
         </section>
 
