@@ -15,7 +15,7 @@ const ContainerDemoPage = () => {
   };
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className="min-h-screen bg-gray-300 py-16 text-foreground print:bg-white print:py-0">
       {/* Download Button */}
       <div className="fixed top-4 right-4 z-50 print:hidden">
         <button
@@ -27,12 +27,10 @@ const ContainerDemoPage = () => {
         </button>
       </div>
 
-      {/* A4 Page Container */}
-      <div
-        ref={resumeRef}
-        className="mx-auto max-w-4xl bg-white p-8 shadow-lg print:shadow-none print:p-0 print:m-0 mt-16 print:mt-0"
-        style={{ height: "11in" }}
-      >
+      {/* Letter-size pages: what you see on screen is exactly what gets saved as PDF */}
+      <div ref={resumeRef} className="flex flex-col items-center gap-8 print:block">
+      {/* Page 1 */}
+      <div className="resume-page">
         {/* Header */}
         <div className="mb-4 pb-3 border-b-2 border-primary">
           <div className="flex justify-between items-start">
@@ -253,7 +251,10 @@ const ContainerDemoPage = () => {
             </div>
           </div>
         </section>
+      </div>
 
+      {/* Page 2 */}
+      <div className="resume-page">
         {/* Projects */}
         <section className="mb-3">
           <h2 className="text-lg font-bold text-primary mb-2">Projects</h2>
@@ -624,19 +625,34 @@ const ContainerDemoPage = () => {
           </div>
         </section> */}
       </div>
+      </div>
       <style jsx global>{`
-        @media print {
-          header,
-          footer {
-            display: none;
-          }
+        /* One US Letter sheet; padding acts as the page margin */
+        .resume-page {
+          width: 8.5in;
+          height: 11in;
+          padding: 0.45in;
+          background: white;
+          box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+          overflow: hidden;
+        }
+        @page {
+          size: letter;
+          margin: 0;
         }
         @media print {
+          html,
           body {
             background: white;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
           }
-          .print\\:shadow-none {
-            box-shadow: none !important;
+          .resume-page {
+            box-shadow: none;
+            break-after: page;
+          }
+          .resume-page:last-child {
+            break-after: auto;
           }
         }
       `}</style>
