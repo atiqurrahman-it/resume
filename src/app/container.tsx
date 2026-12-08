@@ -1,11 +1,215 @@
 "use client";
 
 import { Download, Github, Linkedin } from "lucide-react";
-import { useRef } from "react";
+import type { ReactNode } from "react";
+
+type Bullet = { label?: string; text: ReactNode };
+
+type Project = {
+  title: string;
+  subtitle?: string;
+  stack?: string;
+  link?: { href: string; label: string };
+  bullets: Bullet[];
+};
+
+const skills: { label: string; value: string }[] = [
+  {
+    label: "Languages",
+    value: "TypeScript, JavaScript (ES6+), Python, SQL, PHP",
+  },
+  {
+    label: "Frontend",
+    value:
+      "React.js, Next.js (App Router), Tailwind CSS, shadcn/ui, Ant Design, TanStack Query, Zustand, Redux, React Hook Form, Zod, Recharts, Three.js",
+  },
+  {
+    label: "Backend",
+    value:
+      "Node.js, Express.js, NestJS, Prisma ORM, REST APIs, WebSockets, JWT & RBAC, FastAPI",
+  },
+  { label: "Databases", value: "PostgreSQL, MySQL, MongoDB" },
+  {
+    label: "DevOps & Cloud",
+    value:
+      "Docker, Docker Compose, GitHub Actions (CI/CD), Nginx, PM2, Linux VPS, AWS (EC2, S3), Vercel, Firebase",
+  },
+  {
+    label: "Testing & Tools",
+    value:
+      "Jest, Vitest, React Testing Library, Pytest, Postman, Git, AI-assisted development (Claude Code)",
+  },
+  {
+    label: "Payments & Integrations",
+    value:
+      "SSLCommerz, Stripe, Firebase Auth, courier APIs (Steadfast, Pathao, RedX), Zoom",
+  },
+];
+
+const experienceBullets: Bullet[] = [
+  {
+    text: "Deliver client and internal platforms end to end (online education, church management, e-commerce, trade analytics) with Next.js, Node.js/Express, Prisma, and PostgreSQL/MySQL.",
+  },
+  {
+    text: "Led frontend development of an online university platform and backend development of an enterprise church management system, reviewing code and setting development standards for the team.",
+  },
+  {
+    text: "Design REST APIs with JWT authentication and role-based access control (RBAC), and model data in PostgreSQL, MySQL, and MongoDB for performance and integrity.",
+  },
+  {
+    text: "Containerize applications with Docker and set up GitHub Actions pipelines that build and deploy to Linux VPS servers behind Nginx.",
+  },
+  {
+    text: "Write unit and end-to-end tests (Jest, Vitest, Postman) and debug and optimize performance to keep releases stable.",
+  },
+];
+
+const page1Projects: Project[] = [
+  {
+    title: "Planet Education Network | Frontend Lead",
+    subtitle: "Online University & Skill Development Platform",
+    stack:
+      "Next.js 14 · TypeScript · Tailwind CSS · shadcn/ui · Ant Design · TanStack Query · Zustand",
+    bullets: [
+      {
+        label: "Online University:",
+        text: "Led the frontend of a full online higher-education system where students enroll in complete 4-year bachelor's degree programs (CSE, BBA, EEE) under partner universities and study fully online, alongside short skill-based courses.",
+      },
+      {
+        label: "Student & Instructor Portals:",
+        text: "Built program and course enrollment flows, the learning experience, and separate student and instructor dashboards across the platform.",
+      },
+      {
+        label: "State & Data Management:",
+        text: "Used TanStack Query and Zustand for server-state caching and global state, reducing redundant API requests across dashboards.",
+      },
+      {
+        label: "Team Leadership & UI System:",
+        text: "Managed the frontend team, ran code reviews, set development standards, and built a reusable component library (shadcn/ui, Radix UI, Ant Design) for a consistent UI.",
+      },
+    ],
+  },
+];
+
+const page2Projects: Project[] = [
+  {
+    title: "FairGhor — E-commerce Platform | Full-Stack Developer",
+    stack: "Next.js · Express.js · Prisma · PostgreSQL · Docker · Nginx",
+    link: { href: "https://fairghor.tech/", label: "fairghor.tech" },
+    bullets: [
+      {
+        label: "Architecture:",
+        text: "Built a Bangladesh-focused e-commerce system as three apps: a Next.js customer store, a Next.js admin panel (55 pages), and an Express + Prisma + PostgreSQL REST API (43 modules, ~276 endpoints).",
+      },
+      {
+        label: "Commerce Features:",
+        text: "Implemented guest checkout with Cash on Delivery, product variants with server-side stock and pricing, a dynamic category tree, bulk import, and returns handling with barcode scanning.",
+      },
+      {
+        label: "Payments & Delivery:",
+        text: "Integrated SSLCommerz payments with IPN webhooks and courier APIs (Steadfast, Pathao, RedX), with an English/Bangla storefront.",
+      },
+      {
+        label: "Quality & Deployment:",
+        text: "Wrote 500+ unit tests (Jest, Vitest) across the API, store, and admin plus 16 API smoke scripts; deployed with Docker behind Nginx.",
+      },
+    ],
+  },
+  {
+    title: "Customs Analytics Platform | Frontend Developer",
+    stack:
+      "Next.js 15 · TypeScript · Three.js · D3 · TanStack Query · Docker · GitHub Actions",
+    bullets: [
+      {
+        label: "Multi-Tenant Portals:",
+        text: "Built a trade analytics web app with three role-based portals (super admin, company admin, user) and OTP-based login.",
+      },
+      {
+        label: "Data Visualization:",
+        text: "Visualized import/export data on an interactive 3D globe and world maps (React Three Fiber, d3-geo) with filterable dashboards and Recharts charts.",
+      },
+      {
+        label: "Data Import & Reports:",
+        text: "Added Excel invoice bulk upload and PDF/Excel report export (SheetJS, jsPDF), with forms validated by React Hook Form and Zod.",
+      },
+      {
+        label: "CI/CD:",
+        text: "Set up Docker builds and a GitHub Actions pipeline that deploys to a Hostinger VPS on every push.",
+      },
+    ],
+  },
+  {
+    title: "Church Management System | Backend Lead / Full-Stack Developer",
+    subtitle: "Website & Admin Dashboard",
+    stack: "Express.js · Prisma · PostgreSQL · Next.js · TanStack Query · Redux",
+    link: { href: "https://rccgjesushouse.ca/", label: "rccgjesushouse.ca" },
+    bullets: [
+      {
+        label: "Backend Architecture:",
+        text: "Led the backend of a secure web platform and admin portal for church operations, and supported the Next.js frontend integration.",
+      },
+      {
+        label: "Groups & Meetings:",
+        text: "Built dashboard services for admins to create user groups, share documents, manage members, and schedule integrated Zoom meetings.",
+      },
+      {
+        label: "Inventory Tracking:",
+        text: "Engineered a multi-stage request pipeline that tracks inventory needs across church branches with live status updates (Pending, Approved, Received).",
+      },
+    ],
+  },
+];
+
+const otherProjects: { name: string; text: string }[] = [
+  {
+    name: "Online Voting Platform",
+    text: "Next.js 15, Prisma, PostgreSQL (Neon): one vote per voter enforced by a database unique index, secret ballots, and live results; tested with Vitest.",
+  },
+  {
+    name: "Face & Emotion Detection System (final-year project)",
+    text: "FastAPI WebSocket + OpenCV + TensorFlow real-time emotion detection with a React dashboard, JWT role-based access, and Pytest.",
+  },
+];
+
+const BulletList = ({ bullets }: { bullets: Bullet[] }) => (
+  <ol className="mt-1.5 ml-10 space-y-1.5 text-xs">
+    {bullets.map((b, i) => (
+      <li key={i} className="flex gap-5">
+        <span>❖</span>
+        <p>
+          {b.label && <span className="font-bold">{b.label} </span>}
+          {b.text}
+        </p>
+      </li>
+    ))}
+  </ol>
+);
+
+const ProjectItem = ({ project }: { project: Project }) => (
+  <div className="pl-3">
+    <div className="flex justify-between items-start">
+      <h3 className="font-bold text-sm text-foreground">{project.title}</h3>
+      {project.link && (
+        <a
+          href={project.link.href}
+          target="_blank"
+          className="shrink-0 text-blue-500 font-medium text-xs hover:underline"
+        >
+          {project.link.label} →
+        </a>
+      )}
+    </div>
+    {project.subtitle && (
+      <p className="text-xs text-muted-foreground">{project.subtitle}</p>
+    )}
+    {project.stack && (
+      <p className="text-[11px] text-gray-500 italic">{project.stack}</p>
+    )}
+    <BulletList bullets={project.bullets} />
+  </div>
+);
 
 const ContainerDemoPage = () => {
-  const resumeRef = useRef<HTMLDivElement>(null);
-
   const downloadPDF = () => {
     // The browser's "Save as PDF" uses document.title as the default file name
     const originalTitle = document.title;
@@ -28,604 +232,170 @@ const ContainerDemoPage = () => {
       </div>
 
       {/* Letter-size pages: what you see on screen is exactly what gets saved as PDF */}
-      <div ref={resumeRef} className="flex flex-col items-center gap-8 print:block">
-      {/* Page 1 */}
-      <div className="resume-page">
-        {/* Header */}
-        <div className="mb-4 pb-3 border-b-2 border-primary">
-          <div className="flex justify-between items-start">
-            <div>
-              <h1 className="text-3xl font-bold text-primary">
-                MD. ATIKUR RAHMAN
-              </h1>
-              <p className="text-base text-muted-foreground font-medium">
-                Full-Stack Software Engineer
-              </p>
-              {/* protfolio link add https://atiqur.vercel.app/ */}
-              <p className="text-sm">
-                <a
-                  href="https://atiqur.vercel.app/"
-                  target="_blank"
-                  className="hover:underline"
-                >
-                  atiqur.vercel.app
-                </a>
-              </p>
-            </div>
-            <div className="text-right text-xs space-y-1">
-              <p className="font-medium">Mirpur-6, Dhaka-1216, Bangladesh</p>
-              <p>
-                {/* <Phone className="w-3 h-3 inline mr-1" /> */}
-                +880 179 183 5039 | +880 1518474541
-              </p>
-              <p>atiqurrahman.cse2552@gmail.com</p>
-              <p>
-                <Linkedin className="w-3 h-3 inline mr-1" />
-                <a
-                  href="https://www.linkedin.com/in/atiqur-cse/"
-                  target="_blank"
-                  className="hover:underline"
-                >
-                  linkedin.com/in/atiqur-cse
-                </a>
-              </p>
-              <p>
-                <Github className="w-3 h-3 inline mr-1" />
-                <a
-                  href="https://github.com/atiqurrahman-it"
-                  target="_blank"
-                  className="hover:underline"
-                >
-                  github.com/atiqurrahman-it
-                </a>
-              </p>
+      <div className="flex flex-col items-center gap-8 print:block">
+        {/* Page 1 */}
+        <div className="resume-page">
+          {/* Header */}
+          <div className="mb-4 pb-3 border-b-2 border-primary">
+            <div className="flex justify-between items-start">
+              <div>
+                <h1 className="text-3xl font-bold text-primary">
+                  MD. ATIKUR RAHMAN
+                </h1>
+                <p className="text-base text-muted-foreground font-medium">
+                  Full-Stack Software Engineer
+                </p>
+                <p className="text-sm">
+                  <a
+                    href="https://atiqur.vercel.app/"
+                    target="_blank"
+                    className="hover:underline"
+                  >
+                    atiqur.vercel.app
+                  </a>
+                </p>
+              </div>
+              <div className="text-right text-xs space-y-1">
+                <p className="font-medium">Dhaka, Bangladesh</p>
+                <p>+880 179 183 5039</p>
+                <p>atiqurrahman.cse2552@gmail.com</p>
+                <p>
+                  <Linkedin className="w-3 h-3 inline mr-1" />
+                  <a
+                    href="https://www.linkedin.com/in/atiqur-cse/"
+                    target="_blank"
+                    className="hover:underline"
+                  >
+                    linkedin.com/in/atiqur-cse
+                  </a>
+                </p>
+                <p>
+                  <Github className="w-3 h-3 inline mr-1" />
+                  <a
+                    href="https://github.com/atiqurrahman-it"
+                    target="_blank"
+                    className="hover:underline"
+                  >
+                    github.com/atiqurrahman-it
+                  </a>
+                </p>
+              </div>
             </div>
           </div>
+
+          {/* Professional Summary */}
+          <section className="mb-3">
+            <h2 className="text-lg font-bold text-primary mb-1">
+              Professional Summary
+            </h2>
+            <p className="text-xs text-muted-foreground leading-snug">
+              Full-Stack Software Engineer with 3+ years of experience building
+              and shipping production web platforms in TypeScript: Next.js and
+              React frontends, Node.js/Express, Prisma, and PostgreSQL backends.
+              Led the frontend of a full online university platform and the
+              backend of an enterprise church management system, and built a
+              live e-commerce platform (store, admin, REST API) deployed with
+              Docker, Nginx, and CI/CD. Owns features end to end, from database
+              schema and API to UI, tests, and deployment, using AI-assisted
+              workflows (Claude Code) to ship faster.
+            </p>
+          </section>
+
+          {/* Skills */}
+          <section className="mb-3">
+            <h2 className="text-lg font-bold text-primary mb-1.5">Skills</h2>
+            <div className="space-y-1 text-xs">
+              {skills.map((s) => (
+                <p key={s.label}>
+                  <span className="font-bold text-foreground">{s.label}: </span>
+                  <span className="text-muted-foreground">{s.value}</span>
+                </p>
+              ))}
+            </div>
+          </section>
+
+          {/* Professional Experience */}
+          <section className="mb-3">
+            <h2 className="text-lg font-bold text-primary mb-1.5">
+              Professional Experience
+            </h2>
+            <div className="pl-3">
+              <div className="flex justify-between items-start">
+                <h3 className="font-bold text-sm text-foreground">
+                  Full-Stack Software Engineer — Arbree Solutions
+                </h3>
+                <span className="text-xs text-muted-foreground bg-gray-200 px-2 py-0.5 rounded">
+                  05/2023 – Present
+                </span>
+              </div>
+              <p className="text-xs text-muted-foreground">
+                Mirpur DOHS, Dhaka · Full-time, On-site
+              </p>
+              <BulletList bullets={experienceBullets} />
+            </div>
+          </section>
+
+          {/* Projects (continued on page 2) */}
+          <section>
+            <h2 className="text-lg font-bold text-primary mb-1.5">Projects</h2>
+            <div className="space-y-2.5">
+              {page1Projects.map((p) => (
+                <ProjectItem key={p.title} project={p} />
+              ))}
+            </div>
+          </section>
         </div>
 
-        {/* Professional Objective */}
-        <section className="mb-3">
-          <h2 className="text-lg font-bold text-primary mb-1">
-            Professional Summary
-          </h2>
-          <p className="text-xs text-muted-foreground leading-tight">
-            Full-Stack Software Engineer with 3+ years of experience building
-            and shipping production-ready web applications using JavaScript,
-            TypeScript, React.js, Next.js, Node.js, and Express.js, with
-            PostgreSQL, MySQL, and MongoDB. Experienced in developing scalable
-            frontend interfaces, REST APIs, WebSocket-based real-time systems,
-            backend services, database-driven applications, and SaaS,
-            e-commerce, and internal business platforms. Skilled in agentic
-            development workflows with AI-assisted tools (Pi.dev, Claude,
-            OpenCode) and owning features end to end, from database schema and
-            API design to frontend development, testing, deployment, and
-            maintenance. Strong ability to translate business requirements into
-            clean, maintainable, secure, and high-performance solutions while
-            collaborating with clients and cross-functional teams.
-          </p>
-        </section>
-
-        {/* Skills Section */}
-        <section className="mb-3">
-          <h2 className="text-lg font-bold text-primary mb-2">Skills</h2>
-
-          <div className="space-y-2 text-xs">
-            <div>
-              <span className="font-bold text-foreground">Languages:</span>
-              <p className="text-muted-foreground">
-                JavaScript (ES6+), TypeScript, Python, Object-Oriented
-                Programming (OOP), C/C++
-              </p>
+        {/* Page 2 */}
+        <div className="resume-page">
+          <section className="mb-3">
+            <div className="space-y-2.5">
+              {page2Projects.map((p) => (
+                <ProjectItem key={p.title} project={p} />
+              ))}
             </div>
-            <div>
-              <span className="font-bold text-foreground">Frontend:</span>
-              <p className="text-muted-foreground">
-                React.js, Next.js, Tailwind CSS, Shadcn/ui, Bootstrap, Material
-                UI, Ant Design, DaisyUI
-              </p>
-            </div>
-            <div>
-              <span className="font-bold text-foreground">
-                State Management & Data Fetching:
-              </span>
-              <p className="text-muted-foreground">
-                Redux, Zustand, TanStack Query, Zod
-              </p>
-            </div>
-            <div>
-              <span className="font-bold text-foreground">Backend:</span>
-              <p className="text-muted-foreground">
-                Node.js, Express.js, NestJS, REST APIs, WebSockets
-              </p>
-            </div>
-            <div>
-              <span className="font-bold text-foreground">Database:</span>
-              <p className="text-muted-foreground">
-                MongoDB, MySQL, PostgreSQL
-              </p>
-            </div>
-            <div>
-              <span className="font-bold text-foreground">Cloud & Tools:</span>
-              <p className="text-muted-foreground">
-                Docker, Amazon AWS (EC2,S3), GitHub Actions, CI/CD, Firebase,
-                Hostinger, Stripe, SSLCommerz, Jest, Agentic Development
-                (Pi.dev, Claude, OpenCode)
-              </p>
-            </div>
-          </div>
-        </section>
+          </section>
 
-        {/* Professional Experience */}
-        <section className="mb-3">
-          <h2 className="text-lg font-bold text-primary mb-2">
-            Professional Experience
-          </h2>
-
-          <div className="space-y-1">
-            <div className="border-l-4 border-primary pl-3">
-              <div className="flex justify-between items-start">
-                <div>
-                  {/* <h3 className="font-bold text-sm text-foreground">
-                    Full-Stack Developer
-                  </h3> */}
-                  <p className="text-primary font-medium text-xs">
-                    Arbree Solutions
-                  </p>
-                </div>
-                {/* <span className="text-xs text-muted-foreground bg-gray-200 px-2 py-0.5 rounded">
-                  05/2023 – Present
-                </span> */}
-              </div>
-              <p className="text-xs text-muted-foreground">
-                Mirpur DOHS, Dhaka
-                {/* Building scalable full-stack web applications using modern technologies. */}
-              </p>
-              <p className="text-xs text-muted-foreground">05/2023 – Present</p>
+          {/* Other Projects */}
+          <section className="mb-3">
+            <h2 className="text-lg font-bold text-primary mb-1.5">
+              Other Projects
+            </h2>
+            <div className="pl-3 space-y-1 text-xs">
+              {otherProjects.map((o) => (
+                <p key={o.name}>
+                  <span className="font-bold text-foreground">{o.name}: </span>
+                  <span className="text-muted-foreground">{o.text}</span>
+                </p>
+              ))}
             </div>
+          </section>
 
-            <div>
-              <h3 className="mb-1 mt-5 font-bold text-sm text-foreground">
-                Full-Stack Software Engineer | Full-time, On-site
-              </h3>
-              <p className="text-primary font-medium text-xs">
-                <ol className="ml-10 space-y-2">
-                  <li className="flex gap-5">
-                    <span>❖</span>
-                    <p>
-                      Develop and maintain scalable full-stack web applications
-                      using React.js, Next.js, Node.js, and Express.js,
-                      delivering production-ready features across client-facing
-                      and internal platforms
-                    </p>
-                  </li>
-                  <li className="flex gap-5">
-                    <span>❖</span>
-                    <p>
-                      Design and integrate RESTful APIs, implementing
-                      authentication, authorization, and role-based access
-                      control (RBAC) for secure application workflows.
-                    </p>
-                  </li>
-                  <li className="flex gap-5">
-                    <span>❖</span>
-                    <p>
-                      Design and manage database schemas, data models, and
-                      optimized queries using PostgreSQL, MySQL, and MongoDB,
-                      focusing on performance, scalability, and data integrity.
-                    </p>
-                  </li>
-                  <li className="flex gap-5">
-                    <span>❖</span>
-                    <p>
-                      Build interactive dashboards and reusable, responsive UI
-                      components, translating business requirements into
-                      maintainable and user-focused solutions.
-                    </p>
-                  </li>
-                  <li className="flex gap-5">
-                    <span>❖</span>
-                    <p>
-                      Develop type-safe backend solutions using Prisma ORM and
-                      PostgreSQL, implementing optimized database queries and
-                      efficient data structures.
-                    </p>
-                  </li>
-                  {/* <li className="flex gap-5">
-                    <span>❖</span>
-                    <p>
-                      Integrate third-party services and payment gateways,
-                      including Stripe and SSLCommerz, to support business and
-                      payment workflows.
-                    </p>
-                  </li> */}
-                  <li className="flex gap-5">
-                    <span>❖</span>
-                    <p>
-                      Perform automated and manual testing, debugging, and
-                      performance optimization to improve feature reliability,
-                      application stability, and overall system quality.
-                    </p>
-                  </li>
-                </ol>
-              </p>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      {/* Page 2 */}
-      <div className="resume-page">
-        {/* Projects */}
-        <section className="mb-3">
-          <h2 className="text-lg font-bold text-primary mb-2">Projects</h2>
-
-          <div className="space-y-1.5">
-            {/* Project 1: EducateU */}
-
-            <div className=" border-accent pl-3">
+          {/* Education */}
+          <section className="mb-3">
+            <h2 className="text-lg font-bold text-primary mb-1.5">Education</h2>
+            <div className="pl-3">
               <div className="flex justify-between items-start">
                 <div>
                   <h3 className="font-bold text-sm text-foreground">
-                    Planet Education Network | Frontend Lead
-                  </h3>
-                  {/* <p className="text-xs text-muted-foreground">
-                    E-Learning Platform
-                  </p> */}
-                </div>
-                {/* <a 
-                  href="http://35.179.130.168:5000/" 
-                  className="text-accent font-medium text-xs hover:underline"
-                >
-                  Live →
-                </a> */}
-              </div>
-              <p className="mt-1 text-xs text-muted-foreground">
-                An end-to-end online higher education and skill development
-                platform designed for students to complete full degree/diploma
-                programs online alongside short skill-based courses.
-              </p>
-              {/* <div> */}
-              <ol className="mt-2 ml-10 space-y-1.5 text-xs">
-                <li className="flex gap-5">
-                  <span>❖</span>
-                  <p>
-                    <span className="font-bold">
-                      Architecture & Leadership:{" "}
-                    </span>
-                    Led the frontend development of a full-scale online
-                    university platform supporting degree programs (CSE, BBA,
-                    EEE) and skill-based courses using Next.js 14, TypeScript,
-                    Tailwind CSS, shadcn/ui, and Ant Design.
-                  </p>
-                </li>
-                <li className="flex gap-5">
-                  <span>❖</span>
-                  <p>
-                    <span className="font-bold">State & Data Management: </span>
-                    Implemented TanStack Query and Zustand for server-state
-                    caching and global state management, optimizing data
-                    fetching and reducing redundant API requests across student
-                    and instructor dashboards.
-                  </p>
-                </li>
-                <li className="flex gap-5">
-                  <span>❖</span>
-                  <p>
-                    <span className="font-bold">Reusable UI System: </span>
-                    Developed reusable and scalable UI components using
-                    shadcn/ui, Radix UI, Tailwind CSS, and Ant Design to
-                    maintain consistency across the platform.
-                  </p>
-                </li>
-                <li className="flex gap-5">
-                  <span>❖</span>
-                  <p>
-                    <span className="font-bold">Team Leadership: </span>
-                    Managed frontend developers, conducted code reviews,
-                    established development standards, and collaborated with
-                    backend and other teams to deliver features efficiently.
-                  </p>
-                </li>
-              </ol>
-              {/* </div> */}
-            </div>
-
-            {/* Project 2: Church Management */}
-            <div className=" border-accent pl-3">
-              <div className="flex justify-between items-start">
-                <div>
-                  <h3 className="font-bold text-sm text-foreground">
-                    Church Management System | Backend Lead / Full-Stack
-                    Developer
-                  </h3>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    Website & Admin Dashboard
-                  </p>
-                </div>
-                <a
-                  href="https://rccgjesushouse.ca/"
-                  target="_blank"
-                  className="text-blue-400 font-medium text-xs hover:underline"
-                >
-                  Live →
-                </a>
-              </div>
-              {/* <p className="text-xs text-muted-foreground">
-                Public website and admin dashboard with member management,
-                authentication, and role-based access control.
-              </p> */}
-              <ol className="mt-2 ml-10 space-y-2 text-xs">
-                <li className="flex gap-5">
-                  <span>❖</span>
-                  <p>
-                    <span className="font-bold">
-                      Backend Leadership & Architecture:{" "}
-                    </span>
-                    Led backend architecture using Express.js, Prisma ORM, and
-                    PostgreSQL to build a secure enterprise web platform and
-                    admin portal for church operations.
-                  </p>
-                </li>
-                <li className="flex gap-5">
-                  <span>❖</span>
-                  <p>
-                    <span className="font-bold">
-                      Messaging & File Sharing:{" "}
-                    </span>
-                    Built interactive dashboard services enabling admins to
-                    create custom user groups, share documents, add group
-                    members, and schedule integrated Zoom meetings directly
-                    within the platform
-                  </p>
-                </li>
-                <li className="flex gap-5">
-                  <span>❖</span>
-                  <p>
-                    <span className="font-bold">
-                      Inventory & Resource Management:{" "}
-                    </span>
-                    Engineered a multi-stage request and tracking pipeline to
-                    monitor inventory needs across multiple church branches,
-                    handling real-time status updates (Pending, Approved,
-                    Received).
-                  </p>
-                </li>
-                <li className="flex gap-5">
-                  <span>❖</span>
-                  <p>
-                    <span className="font-bold">
-                      Full-Stack UI & Integration:{" "}
-                    </span>
-                    Supported frontend development with Next.js, TanStack Query,
-                    and Redux, delivering a responsive client interface
-                    seamlessly synchronized with backend APIs
-                  </p>
-                </li>
-              </ol>
-            </div>
-
-            {/* Project 3: Aamar Pharma */}
-            <div className=" border-accent pl-3">
-              <div className="flex justify-between items-start">
-                <div>
-                  <h3 className="font-bold text-sm text-foreground">
-                    Aamar Pharma | Full-Stack Developer
-                  </h3>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    Online Pharmacy Platform
-                  </p>
-                </div>
-                {/* <a 
-                  href="#" 
-                  className="text-accent font-medium text-xs hover:underline"
-                >
-                  Live →
-                </a> */}
-              </div>
-              <ol className="mt-2 ml-10 space-y-2 text-xs">
-                <li className="flex gap-5">
-                  <span>❖</span>
-                  <p>
-                    <span className="font-bold">Full-Stack Architecture: </span>
-                    Built an online single-vendor pharmacy e-commerce platform
-                    using Next.js (App Router) and TypeScript for both frontend
-                    rendering and backend API routes.
-                  </p>
-                </li>
-                <li className="flex gap-5">
-                  <span>❖</span>
-                  <p>
-                    <span className="font-bold">
-                      Prescription & Checkout System:{" "}
-                    </span>
-                    Developed seamless ordering workflows allowing customers to
-                    search for medicines or upload doctor prescriptions directly
-                    for direct order fulfillment.
-                  </p>
-                </li>
-                <li className="flex gap-5">
-                  <span>❖</span>
-                  <p>
-                    <span className="font-bold">
-                      Authentication & Payments:{" "}
-                    </span>
-                    Integrated Firebase Authentication for secure multi-method
-                    user login and SSLCommerz payment gateway for processing
-                    localized online transactions
-                  </p>
-                </li>
-                <li className="flex gap-5">
-                  <span>❖</span>
-                  <p>
-                    <span className="font-bold">
-                      State Management & Data Fetching:{" "}
-                    </span>
-                    Optimized product filtering, cart updates, and UI
-                    performance using Zustand for local cart state and TanStack
-                    Query for efficient backend data fetching
-                  </p>
-                </li>
-              </ol>
-            </div>
-
-            {/* Project 4: Ebook Application */}
-            <div className=" border-accent pl-3">
-              <div className="flex justify-between items-start">
-                <div>
-                  <h3 className="font-bold text-sm text-foreground">
-                    Ebook Application | Backend Developer
-                  </h3>
-                  {/* <p className="text-xs text-muted-foreground">
-                    Android eBook Platform
-                  </p> */}
-                </div>
-                <a
-                  href="https://play.google.com/store/apps/details?id=com.alokdhara"
-                  target="_blank"
-                  className="text-blue-400 font-medium text-xs hover:underline"
-                >
-                  Live →
-                </a>
-              </div>
-              <ol className="mt-2 ml-10 space-y-2 text-xs">
-                <li className="flex gap-5">
-                  <span>❖</span>
-                  <p>
-                    <span className="font-bold">
-                      Backend API Architecture:{" "}
-                    </span>
-                    Designed and built RESTful backend APIs using Express.js,
-                    TypeScript, and Prisma ORM for digital book viewing,
-                    purchasing, and admin inventory management.
-                  </p>
-                </li>
-                <li className="flex gap-5">
-                  <span>❖</span>
-                  <p>
-                    <span className="font-bold">File & Image Processing: </span>
-                    Integrated Multer, Sharp, pdf-lib, and compress-pdf to
-                    handle cover image optimizations, secure PDF document
-                    generation, and compressed ebook file uploads.
-                  </p>
-                </li>
-                <li className="flex gap-5">
-                  <span>❖</span>
-                  <p>
-                    <span className="font-bold">
-                      Security & Authentication:{" "}
-                    </span>
-                    Implemented secure user authentication and authorization
-                    using JWT and Bcrypt password hashing to safeguard user
-                    accounts and admin endpoints.
-                  </p>
-                </li>
-              </ol>
-            </div>
-
-            {/* Project 5: Sportigy */}
-            {/* <div className=" border-accent pl-3">
-              <div className="flex justify-between items-start">
-                <div>
-                  <h3 className="font-bold text-sm text-foreground">
-                    Sportigy | Frontend Developer
-                  </h3>
-                
-                </div>
-              
-              </div>
-              <p className="text-xs text-muted-foreground">
-                Frontend and admin panel development for a multi-sport platform,
-                managing events, scores, and user interactions.
-              </p>
-            </div> */}
-          </div>
-        </section>
-
-        {/* Education */}
-        <section className="mb-3">
-          <h2 className="text-lg font-bold text-primary mb-2">Education</h2>
-
-          <div className="space-y-1 ">
-            <div className=" border-primary pl-3">
-              <div className="flex justify-between items-start">
-                <div className="">
-                  <h4 className="font-bold text-sm text-foreground">
                     B.Sc. in Computer Science and Engineering (CSE)
-                  </h4>
-                  <div className="flex gap-2">
-                    <p className="text-primary font-medium text-xs">
-                      Institute: Mohammadpur Kendriya College,
-                    </p>
-                    <p className="text-xs text-gray-500">
-                      Mohammadpur, Dhaka-1207, Bangladesh
-                    </p>
-                  </div>
+                  </h3>
+                  <p className="text-xs">
+                    Mohammadpur Kendriya College{" "}
+                    <span className="text-gray-500">
+                      · Mohammadpur, Dhaka, Bangladesh
+                    </span>
+                  </p>
                 </div>
                 <span className="text-xs text-muted-foreground bg-gray-200 px-2 py-0.5 rounded">
                   2022
                 </span>
               </div>
             </div>
-            <div className=" border-primary pl-3 mt-2">
-              <div className="flex justify-between items-start">
-                <div>
-                  <h4 className="font-bold text-sm text-foreground">
-                    Higher Secondary School Certificate (HSC)
-                  </h4>
-                  <div className="flex gap-2">
-                    <p className="text-primary font-medium text-xs">
-                      Institute: Sapahar Govt. College,
-                    </p>
-                    <p className="text-xs text-gray-500">
-                      Sapahar, Naogaon-6540, Bangladesh
-                    </p>
-                  </div>
-                </div>
-                <span className="text-xs text-muted-foreground bg-gray-200 px-2 py-0.5 rounded">
-                  2017
-                </span>
-              </div>
-            </div>
-            <div className=" border-primary pl-3 mt-2">
-              <div className="flex justify-between items-start">
-                <div>
-                  <h4 className="font-bold text-sm text-foreground">
-                    Secondary School Certificate (SSC)
-                  </h4>
-                  <div className="flex gap-2">
-                    <p className="text-primary font-medium text-xs">
-                      Institute: Kalmudanga High School,
-                    </p>
-                    <p className="text-xs text-gray-500">
-                      Kalmudanga, Sapahar, Naogaon-6540, Bangladesh
-                    </p>
-                  </div>
-                </div>
-                <span className="text-xs text-muted-foreground bg-gray-200 px-2 py-0.5 rounded">
-                  2015
-                </span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Languages */}
-        {/* <section className="mb-3">
-          <h2 className="text-lg font-bold text-primary mb-2">Languages</h2>
-
-          <div className="flex gap-5 text-xs space-y-1">
-            <p>
-              <span className="font-bold text-foreground">Bangla:</span>{" "}
-              <span className="text-muted-foreground">Native</span>
-            </p>
-            <p>
-              <span className="font-bold text-foreground">English:</span>{" "}
-              <span className="text-muted-foreground">Professional</span>
-            </p>
-          </div>
-        </section> */}
+          </section>
+        </div>
       </div>
-      </div>
+
       <style jsx global>{`
         /* One US Letter sheet; padding acts as the page margin */
         .resume-page {
