@@ -167,14 +167,22 @@ const page2Projects: Project[] = [
   },
 ];
 
-const otherProjects: { name: string; text: string }[] = [
+const otherProjects: {
+  name: string;
+  text: string;
+  link?: { href: string; label: string };
+}[] = [
   {
-    name: "Online Voting Platform",
-    text: "Next.js 15, Prisma, PostgreSQL (Neon): one vote per voter enforced by a database unique index, secret ballots, and live results; tested with Vitest.",
+    name: "RM Star Visit — Backend API | Backend Developer",
+    text: "Express, TypeScript, Prisma, PostgreSQL: a 184-endpoint REST API for a Flutter app with roles, memberships, payment approvals, and a revenue ledger with settlements, verified by 370+ end-to-end checks.",
   },
   {
-    name: "Face & Emotion Detection System (final-year project)",
-    text: "FastAPI WebSocket + OpenCV + TensorFlow real-time emotion detection with a React dashboard, JWT role-based access, and Pytest.",
+    name: "Crime Track — Face & Emotion Detection for Police (final-year project)",
+    text: "Real-time face and emotion detection over WebSockets (FastAPI, OpenCV, TensorFlow/Keras) with a React dashboard for multi-station criminal records: JWT, station-scoped role-based access, multi-angle photo uploads, Pytest.",
+    link: {
+      href: "https://face-detection-wine-psi.vercel.app/",
+      label: "Live",
+    },
   },
 ];
 
@@ -264,7 +272,11 @@ const ContainerDemoPage = () => {
               </div>
               <div className="text-right text-xs space-y-1">
                 <p className="font-medium">Dhaka, Bangladesh</p>
-                <p>+880 179 183 5039</p>
+                <p>
+                  <a href="tel:+8801791835039" className="hover:underline">
+                    +880 1791-835039
+                  </a>
+                </p>
                 <p>atiqurrahman.cse2552@gmail.com</p>
                 <p>
                   <Linkedin className="w-3 h-3 inline mr-1" />
@@ -373,6 +385,18 @@ const ContainerDemoPage = () => {
                 <p key={o.name}>
                   <span className="font-bold text-foreground">{o.name}: </span>
                   <span className="text-muted-foreground">{o.text}</span>
+                  {o.link && (
+                    <>
+                      {" "}
+                      <a
+                        href={o.link.href}
+                        target="_blank"
+                        className="text-blue-500 font-medium hover:underline"
+                      >
+                        {o.link.label} →
+                      </a>
+                    </>
+                  )}
                 </p>
               ))}
             </div>
