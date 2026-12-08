@@ -37,7 +37,11 @@ const skills: { label: string; value: string }[] = [
   {
     label: "Testing & Tools",
     value:
-      "Jest, Vitest, React Testing Library, Pytest, Postman, Git, AI-assisted development (Claude Code)",
+      "Jest, Vitest, React Testing Library, Pytest, Postman, Git",
+  },
+  {
+    label: "AI-Assisted Development",
+    value: "Claude Code, agentic coding workflows, rapid prototyping",
   },
   {
     label: "Payments & Integrations",
@@ -51,13 +55,16 @@ const experienceBullets: Bullet[] = [
     text: "Deliver client and internal platforms end to end (online education, church management, e-commerce, trade analytics) with Next.js, Node.js/Express, Prisma, and PostgreSQL/MySQL.",
   },
   {
+    text: "Work directly with clients to gather requirements, scope features, and iterate on feedback, using AI-assisted, agentic workflows (Claude Code) to move from prototype to production quickly.",
+  },
+  {
     text: "Led frontend development of an online university platform and backend development of an enterprise church management system, reviewing code and setting development standards for the team.",
   },
   {
     text: "Design REST APIs with JWT authentication and role-based access control (RBAC), and model data in PostgreSQL, MySQL, and MongoDB for performance and integrity.",
   },
   {
-    text: "Containerize applications with Docker and set up GitHub Actions pipelines that build and deploy to Linux VPS servers behind Nginx.",
+    text: "Containerize apps with Docker and ship them to Linux VPS (Nginx) through GitHub Actions CI/CD.",
   },
   {
     text: "Write unit and end-to-end tests (Jest, Vitest, Postman) and debug and optimize performance to keep releases stable.",
@@ -73,7 +80,7 @@ const page1Projects: Project[] = [
     bullets: [
       {
         label: "Online University:",
-        text: "Led the frontend of a full online higher-education system where students enroll in complete 4-year bachelor's degree programs (CSE, BBA, EEE) under partner universities and study fully online, alongside short skill-based courses.",
+        text: "Led the frontend of a full online university where students enroll in 4-year bachelor's degrees (CSE, BBA, EEE) under partner universities and study fully online, plus short skill courses.",
       },
       {
         label: "Student & Instructor Portals:",
@@ -289,15 +296,15 @@ const ContainerDemoPage = () => {
               Professional Summary
             </h2>
             <p className="text-xs text-muted-foreground leading-snug">
-              Full-Stack Software Engineer with 3+ years of experience building
-              and shipping production web platforms in TypeScript: Next.js and
-              React frontends, Node.js/Express, Prisma, and PostgreSQL backends.
-              Led the frontend of a full online university platform and the
-              backend of an enterprise church management system, and built a
-              live e-commerce platform (store, admin, REST API) deployed with
-              Docker, Nginx, and CI/CD. Owns features end to end, from database
-              schema and API to UI, tests, and deployment, using AI-assisted
-              workflows (Claude Code) to ship faster.
+              Client-facing Full-Stack Software Engineer with 3+ years shipping
+              production web platforms in TypeScript (Next.js, React, Node.js,
+              Express, Prisma, PostgreSQL). Led the frontend of a full online
+              university platform and the backend of an enterprise church
+              management system, and built a live e-commerce platform deployed
+              with Docker and CI/CD. Works directly with clients from
+              requirements to production, using AI-assisted, agentic workflows
+              (Claude Code) to ship rapidly while keeping quality high with
+              automated tests.
             </p>
           </section>
 
