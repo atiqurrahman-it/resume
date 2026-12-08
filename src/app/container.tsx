@@ -55,7 +55,7 @@ const experienceBullets: Bullet[] = [
     text: "Deliver client and internal platforms end to end (online education, church management, e-commerce, trade analytics) with Next.js, Node.js/Express, Prisma, and PostgreSQL/MySQL.",
   },
   {
-    text: "Work directly with clients to gather requirements, scope features, and iterate on feedback, using AI-assisted, agentic workflows (Claude Code) to move from prototype to production quickly.",
+    text: "Work directly with clients to gather requirements, scope features, and iterate on feedback, taking features from prototype to production quickly.",
   },
   {
     text: "Led the frontend of an online university platform and the backend of a church management system.",
