@@ -58,16 +58,13 @@ const experienceBullets: Bullet[] = [
     text: "Work directly with clients to gather requirements, scope features, and iterate on feedback, using AI-assisted, agentic workflows (Claude Code) to move from prototype to production quickly.",
   },
   {
-    text: "Led frontend development of an online university platform and backend development of an enterprise church management system, reviewing code and setting development standards for the team.",
+    text: "Led the frontend of an online university platform and the backend of a church management system.",
   },
   {
     text: "Design REST APIs with JWT authentication and role-based access control (RBAC), and model data in PostgreSQL, MySQL, and MongoDB for performance and integrity.",
   },
   {
     text: "Containerize apps with Docker and ship them to Linux VPS (Nginx) through GitHub Actions CI/CD.",
-  },
-  {
-    text: "Write unit and end-to-end tests (Jest, Vitest, Postman) and debug and optimize performance to keep releases stable.",
   },
 ];
 
@@ -84,7 +81,7 @@ const page1Projects: Project[] = [
       },
       {
         label: "Student & Instructor Portals:",
-        text: "Built program and course enrollment flows, the learning experience, and separate student and instructor dashboards across the platform.",
+        text: "Built enrollment flows, the learning experience, and student and instructor dashboards.",
       },
       {
         label: "State & Data Management:",
@@ -341,16 +338,36 @@ const ContainerDemoPage = () => {
             <div className="pl-3">
               <div className="flex justify-between items-start">
                 <h3 className="font-bold text-sm text-foreground">
-                  Full-Stack Software Engineer — Arbree Solutions
+                  Arbree Solutions{" "}
+                  <span className="font-normal text-xs text-muted-foreground">
+                    · Mirpur DOHS, Dhaka · On-site
+                  </span>
                 </h3>
-                <span className="text-xs text-muted-foreground bg-gray-200 px-2 py-0.5 rounded">
-                  05/2023 – Present
-                </span>
               </div>
-              <p className="text-xs text-muted-foreground">
-                Mirpur DOHS, Dhaka · Full-time, On-site
-              </p>
+
+              {/* Role 1: full-time (after internship) */}
+              <div className="mt-1 flex justify-between items-start text-xs">
+                <p className="font-bold text-foreground">
+                  Full-Stack Software Engineer | Full-time
+                </p>
+                <span className="text-muted-foreground">11/2023 – Present</span>
+              </div>
               <BulletList bullets={experienceBullets} />
+
+              {/* Role 2: internship */}
+              <div className="mt-1.5 flex justify-between items-start text-xs">
+                <p className="font-bold text-foreground">
+                  Software Engineering Intern
+                </p>
+                <span className="text-muted-foreground">05/2023 – 10/2023</span>
+              </div>
+              <BulletList
+                bullets={[
+                  {
+                    text: "Built React, Next.js, and Node.js features for client projects; promoted to full-time after 6 months.",
+                  },
+                ]}
+              />
             </div>
           </section>
 
