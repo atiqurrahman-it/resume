@@ -7,7 +7,11 @@ const ContainerDemoPage = () => {
   const resumeRef = useRef<HTMLDivElement>(null);
 
   const downloadPDF = () => {
+    // The browser's "Save as PDF" uses document.title as the default file name
+    const originalTitle = document.title;
+    document.title = "Atiqur-rahman-resume";
     window.print();
+    document.title = originalTitle;
   };
 
   return (
